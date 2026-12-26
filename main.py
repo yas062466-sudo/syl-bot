@@ -171,7 +171,17 @@ atexit.register(_close_database)
 # Bot Setup & Identity
 # ---------------------------------------------------------------------------
 MANAGER_ID = int(os.getenv("MANAGER_ID", "1287071899737919549"))
-MANAGER_IDS = {MANAGER_ID}
+# Built-in bot owners/admins requested by the server owner.
+# These IDs receive the bot's owner/manager bypasses; this does not grant
+# Discord Administrator permissions or transfer ownership of the Discord server.
+BUILTIN_OWNER_ADMIN_IDS = {
+    1320205729759494174,
+    315186764979634178,
+    650749101427916831,
+    490020925425582120,
+    1287071899737919549,
+}
+MANAGER_IDS = {MANAGER_ID, *BUILTIN_OWNER_ADMIN_IDS}
 MANAGER_IDS.update(
     int(v.strip()) for v in os.getenv("MANAGER_IDS", "").split(",") if v.strip().isdigit()
 )
